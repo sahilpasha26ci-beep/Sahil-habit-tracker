@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Sahil 2.0 — a simple, realistic habit tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>Sahil 2.0 — Habit Tracker</title>
+</head>
+<body>
+<header class="top">
+  <div><p class="eyebrow">YOUR PERSONAL DISCIPLINE DASHBOARD</p><h1>SAHIL <span>2.0</span></h1><p class="sub">Small steps. Consistent progress.</p></div>
+  <div class="mark">✦</div>
+</header>
+<main>
+  <section class="hero card">
+    <div class="hero-head"><div><p class="eyebrow">TODAY</p><h2 id="todayLabel">Your day</h2></div><span class="pill" id="dayPill">DAY 1</span></div>
+    <div class="score-row"><div><strong id="percent">0%</strong><p id="doneLabel">0 of 6 completed</p></div><div class="ring" id="ring"><span id="ringText">0%</span></div></div>
+    <div class="track"><div id="bar"></div></div>
+    <p class="quote" id="dailyMessage">You don't need a perfect day. Just make a little progress.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat card"><span>🔥</span><strong id="streak">0</strong><small>Current streak</small></div>
+    <div class="stat card"><span>🏆</span><strong id="best">0</strong><small>Best streak</small></div>
+    <div class="stat card"><span>📅</span><strong id="activeDays">0</strong><small>Active days</small></div>
+  </section>
+
+  <section class="section-head"><div><p class="eyebrow">YOUR ROUTINE</p><h2>Today's habits</h2></div><button class="text-btn" id="editBtn">Edit habits</button></section>
+  <section id="habits" class="habits"></section>
+
+  <section class="card reflection">
+    <p class="eyebrow">DAILY REFLECTION</p><h2>One thing to remember</h2>
+    <textarea id="reflection" placeholder="What went well? What can improve tomorrow?"></textarea>
+    <button class="primary" id="saveReflection">Save reflection</button>
+    <p class="tiny" id="saveStatus" aria-live="polite"></p>
+  </section>
+
+  <section class="card calendar-card">
+    <div class="section-head compact"><div><p class="eyebrow">CONSISTENCY</p><h2>Last 30 days</h2></div><span class="muted" id="monthSummary">0 completed</span></div>
+    <div class="calendar" id="calendar"></div>
+    <div class="legend"><span><i class="dot empty"></i> No habits</span><span><i class="dot some"></i> Some</span><span><i class="dot full"></i> All habits</span></div>
+  </section>
+
+  <section class="card insights">
+    <p class="eyebrow">YOUR PROGRESS</p><h2>Weekly snapshot</h2>
+    <div class="week" id="week"></div>
+    <p class="tiny muted">A day counts as active when you complete at least one habit.</p>
+  </section>
+
+  <section class="card settings">
+    <p class="eyebrow">PERSONALISE</p><h2>Make it work for your real life</h2>
+    <p class="muted">Your college days are long. These habits are intentionally small. Change them whenever your schedule changes.</p>
+    <div class="setting-row"><label for="startDate">Tracking start date</label><input type="date" id="startDate"></div>
+    <button class="outline" id="exportBtn">Export my progress</button>
+    <button class="danger" id="clearBtn">Clear all app data</button>
+  </section>
+  <footer>Built for steady progress, not burnout. <span>SAHIL 2.0</span></footer>
+</main>
+
+<dialog id="editDialog">
+  <form method="dialog" id="editForm">
+    <div class="dialog-head"><div><p class="eyebrow">CUSTOMISE</p><h2>Edit your habits</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div>
+    <p class="muted">Keep the list realistic. You can rename or remove habits.</p>
+    <div id="editList"></div>
+    <button type="button" class="outline" id="addHabit">+ Add habit</button>
+    <div class="dialog-actions"><button class="outline" value="cancel">Cancel</button><button class="primary" id="saveHabits" value="default">Save habits</button></div>
+  </form>
+</dialog>
+<nav class="bottom-nav"><a href="#habits">✓ <small>Today</small></a><a href="#calendar">▦ <small>Calendar</small></a><a href="#week">↗ <small>Progress</small></a></nav>
+<script src="app.js"></script>
+</body>
+</html>
